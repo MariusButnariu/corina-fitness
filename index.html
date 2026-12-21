@@ -41,14 +41,14 @@
     .btn:hover { transform: translateY(-1px); opacity: 0.92; }
     .btn-ghost { background: transparent; color: var(--ink); }
     section { padding: 64px 0; border-bottom: 1px solid var(--border); }
-    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; margin-bottom: 18px; }
+    h1 { font-size: clamp(25px, 3.4vw, 34px); line-height: 1.22; margin-bottom: 16px; }
     h2 { font-size: clamp(24px, 3.5vw, 34px); margin-bottom: 12px; }
     p.lead { color: var(--muted); font-size: 17px; max-width: 640px; margin-bottom: 24px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-start; }
 
     .hero-stack {
       display: grid;
-      gap: 40px;
+      gap: 44px;
     }
     .hero-gallery {
       display: grid;
@@ -88,17 +88,23 @@
     .hero-photo.center img {
       aspect-ratio: 3 / 4;
     }
+
+    /* Secțiunea de prezentare: scris la stânga, poză la dreapta */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 32px;
+      align-items: start;
+    }
     .hero-copy {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
+      text-align: left;
     }
     .hero-bio {
       text-align: left;
       color: var(--muted);
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 1.72;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       display: grid;
       gap: 10px;
     }
@@ -107,13 +113,32 @@
       color: var(--ink);
       font-size: 16px;
     }
+    .hero-aside {
+      position: sticky;
+      top: 92px;
+    }
+    .hero-aside-photo {
+      margin: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 18px 40px rgba(31, 27, 24, 0.1);
+    }
+    .hero-aside-photo img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
     .hero-highlights {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       flex-wrap: wrap;
       gap: 10px 24px;
-      margin-top: 26px;
-      padding-top: 20px;
+      margin-top: 24px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       font-size: 13px;
       color: var(--muted);
@@ -163,12 +188,15 @@
       .hero-photo img {
         aspect-ratio: 4 / 5;
       }
-      .hero-copy {
-        text-align: left;
+      .hero-split {
+        grid-template-columns: 1fr;
+        gap: 24px;
       }
-      .hero-actions,
-      .hero-highlights {
-        justify-content: flex-start;
+      .hero-aside {
+        position: static;
+      }
+      .hero-aside-photo img {
+        aspect-ratio: 4 / 5;
       }
     }
 
@@ -244,29 +272,37 @@
           </figure>
         </div>
 
-        <div class="hero-copy">
-          <p style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); margin-bottom:10px;">
-            Prezentare & Coaching Fitness
-          </p>
-          <h1>Numele meu este Corina Balaș și sunt antrenor personal din 2021, iar lucrez exclusiv cu femei atât online, cât și fizic în sală.</h1>
-          <div class="hero-bio">
-            <p>
-              Mi-am dorit foarte mult să pot să îndrum cât mai multe femei înspre un stil de viață mai sănătos și să le demonstrez că sunt capabile să facă tot ceea ce își propun.
+        <div class="hero-split">
+          <div class="hero-copy">
+            <p style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); margin-bottom:10px;">
+              Prezentare & Coaching Fitness
             </p>
-            <p class="hero-bio-title">Mic istoric despre „viața mea sportivă”:</p>
-            <p>
-              De foarte tânără am fost o persoană destul de activă: am fost majoretă, am jucat volei și am făcut sport acasă, neștiind pe vremea aceea ce înseamnă să faci sală. Întotdeauna am avut o greutate normală, apoi prin facultate am avut o perioadă mai dificilă, atât din punct de vedere psihic, cât și din punct de vedere hormonal, și am început să iau în greutate destul de mult, ceea ce pentru mine era destul de neobișnuit, așa că am decis că e timpul să fac o schimbare. Așa am început să mă antrenez pentru prima dată într-o sală prin 2018 și mi-a plăcut destul de mult. De atunci, sala a făcut parte din viața mea fără prea multe pauze, iar în 2021 am zis că e timpul să duc această pasiune la nivelul următor, să fac cursul de instructor și să încep să ajut și alte femei să-și schimbe stilul de viață. În anul 2022 am făcut și cursul de nutriție aplicată în remodelare corporală pentru a putea înțelege mai bine rolul mâncării și cum să faci planuri alimentare personalizate. Anul acesta, în august 2026, am concurat și la primul meu concurs de bodybuilding.
-            </p>
+            <h1>Numele meu este Corina Balaș și sunt antrenor personal din 2021, iar lucrez exclusiv cu femei atât online, cât și fizic în sală.</h1>
+            <div class="hero-bio">
+              <p>
+                Mi-am dorit foarte mult să pot să îndrum cât mai multe femei înspre un stil de viață mai sănătos și să le demonstrez că sunt capabile să facă tot ceea ce își propun.
+              </p>
+              <p class="hero-bio-title">Mic istoric despre „viața mea sportivă”:</p>
+              <p>
+                De foarte tânără am fost o persoană destul de activă: am fost majoretă, am jucat volei și am făcut sport acasă, neștiind pe vremea aceea ce înseamnă să faci sală. Întotdeauna am avut o greutate normală, apoi prin facultate am avut o perioadă mai dificilă, atât din punct de vedere psihic, cât și din punct de vedere hormonal, și am început să iau în greutate destul de mult, ceea ce pentru mine era destul de neobișnuit, așa că am decis că e timpul să fac o schimbare. Așa am început să mă antrenez pentru prima dată într-o sală prin 2018 și mi-a plăcut destul de mult. De atunci, sala a făcut parte din viața mea fără prea multe pauze, iar în 2021 am zis că e timpul să duc această pasiune la nivelul următor, să fac cursul de instructor și să încep să ajut și alte femei să-și schimbe stilul de viață. În anul 2022 am făcut și cursul de nutriție aplicată în remodelare corporală pentru a putea înțelege mai bine rolul mâncării și cum să faci planuri alimentare personalizate. Anul acesta, în august 2026, am concurat și la primul meu concurs de bodybuilding.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn" href="#contact">Completează formularul</a>
+              <a class="btn btn-ghost" href="https://www.instagram.com/corinabalas/" target="_blank" rel="noopener">Instagram @corinabalas</a>
+            </div>
+            <div class="hero-highlights">
+              <span>Coaching online & 1-la-1</span>
+              <span>Nutriție adaptată obiectivului</span>
+              <span>Posing & pregătire scenă</span>
+            </div>
           </div>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">Completează formularul</a>
-            <a class="btn btn-ghost" href="https://www.instagram.com/corinabalas/" target="_blank" rel="noopener">Instagram @corinabalas</a>
-          </div>
-          <div class="hero-highlights">
-            <span>Coaching online & 1-la-1</span>
-            <span>Nutriție adaptată obiectivului</span>
-            <span>Posing & pregătire scenă</span>
-          </div>
+
+          <aside class="hero-aside">
+            <figure class="hero-aside-photo">
+              <img src="./2.jpeg" alt="Corina Balaș — portret fitness și coaching" />
+            </figure>
+          </aside>
         </div>
       </div>
     </section>
