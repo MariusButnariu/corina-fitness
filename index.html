@@ -453,6 +453,23 @@
       color: var(--accent);
     }
     details p { color: var(--muted); margin-top: 8px; font-size: 14px; }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+      transition: color 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+    }
+    .map-link:hover,
+    .map-link:focus-visible {
+      color: var(--accent);
+      transform: translateX(2px);
+    }
     form {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 24px; display: grid; gap: 14px; max-width: 620px;
@@ -646,7 +663,11 @@
         </details>
         <details>
           <summary>8. Unde au loc antrenamentele?</summary>
-          <p>La Sala UCG Florești, de pe strada Sub Cetate nr. 150.</p>
+          <p>
+            La Sala UCG Florești, de pe strada Sub Cetate nr. 150.
+            <br />
+            <a class="map-link" href="https://maps.app.goo.gl/2JwDj7EWxwSxTLfP7" target="_blank" rel="noopener noreferrer">Deschide locația în Google Maps (GPS)</a>
+          </p>
         </details>
         <details>
           <summary>9. Trebuie să plătesc separat intrarea / abonamentul la sala de fitness?</summary>
