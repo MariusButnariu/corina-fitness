@@ -175,10 +175,26 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 24px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 20px;
+      border-radius: 14px; padding: 20px; display: flex; flex-direction: column;
     }
-    .card h3 { font-size: 18px; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .card h3 { font-size: 18px; margin-bottom: 10px; }
+    .card-list {
+      list-style: none;
+      color: var(--muted);
+      font-size: 14px;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .card-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .card .btn {
+      margin-top: auto;
+      align-self: flex-start;
+    }
     details {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px 18px; margin-bottom: 10px;
@@ -205,7 +221,7 @@
       <a class="brand" href="#top">Corina Balaș</a>
       <nav class="nav-links">
         <a href="#despre">Despre</a>
-        <a href="#programe">Programe</a>
+        <a href="#programe">Opțiuni colaborări</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -261,11 +277,15 @@
         <div class="grid">
           <div class="card">
             <h3>Abordare realistă</h3>
-            <p>Construim o structură potrivită obiectivelor tale, exercițiile vor fi explicate pe înțelesul tău și împreună vom monitoriza progresul acestora sau modificarea lor dacă nu se potrivesc structurii tale.</p>
+            <ul class="card-list">
+              <li>Construim o structură potrivită obiectivelor tale, exercițiile vor fi explicate pe înțelesul tău și împreună vom monitoriza progresul acestora sau modificarea lor dacă nu se potrivesc structurii tale.</li>
+            </ul>
           </div>
           <div class="card">
             <h3>Alimentație</h3>
-            <p>Te voi ajuta să înțelegi rolul alimentelor — cât, când și de ce mâncăm alimentele respective; nutriția va fi calculată și personalizată ție și programului tău.</p>
+            <ul class="card-list">
+              <li>Te voi ajuta să înțelegi rolul alimentelor — cât, când și de ce mâncăm alimentele respective; nutriția va fi calculată și personalizată ție și programului tău.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -273,22 +293,37 @@
 
     <section id="programe">
       <div class="container">
-        <h2>Direcții de colaborare</h2>
+        <h2>Opțiuni colaborări</h2>
         <div class="grid">
           <div class="card">
-            <h3>Coaching Online</h3>
-            <p>Plan de antrenament, repere nutriționale și check-in periodic.</p>
-            <button class="btn btn-ghost" type="button" data-select="Coaching Online">Solicită detalii</button>
+            <h3>Online coaching</h3>
+            <ul class="card-list">
+              <li>Plan de antrenament</li>
+              <li>Plan personalizat de nutriție</li>
+              <li>Check-in săptămânal</li>
+              <li>Măsurători și cântar</li>
+            </ul>
+            <button class="btn btn-ghost" type="button" data-select="Online coaching">Solicită detalii</button>
           </div>
           <div class="card">
-            <h3>Antrenament 1-la-1</h3>
-            <p>Sesiuni ghidate direct, cu accent pe execuție și progres măsurat.</p>
-            <button class="btn btn-ghost" type="button" data-select="Antrenament 1-la-1">Solicită detalii</button>
+            <h3>Antrenamente 1-1</h3>
+            <ul class="card-list">
+              <li>Antrenamente în sală doar cu mine</li>
+              <li>Focusul este îndreptat doar către tine</li>
+              <li>Progres în sală monitorizat</li>
+              <li>Plan personalizat de nutriție</li>
+            </ul>
+            <button class="btn btn-ghost" type="button" data-select="Antrenamente 1-1">Solicită detalii</button>
           </div>
           <div class="card">
-            <h3>Posing & Postură</h3>
-            <p>Sesiuni dedicate alinierii corporale, tranzițiilor și încrederii pe scenă.</p>
-            <button class="btn btn-ghost" type="button" data-select="Posing & Postură">Solicită detalii</button>
+            <h3>Antrenamente de grup</h3>
+            <ul class="card-list">
+              <li>Antrenamente în sală cu mine și alte 2 fete (numărul maxim fiind de 3/oră)</li>
+              <li>Focusul este îndreptat către toate fetele</li>
+              <li>Progres în sală monitorizat</li>
+              <li>Plan personalizat de nutriție</li>
+            </ul>
+            <button class="btn btn-ghost" type="button" data-select="Antrenamente de grup">Solicită detalii</button>
           </div>
         </div>
       </div>
@@ -323,9 +358,9 @@
           <label>
             Tipul de colaborare dorit
             <select id="program">
-              <option value="Coaching Online">Coaching Online</option>
-              <option value="Antrenament 1-la-1">Antrenament 1-la-1</option>
-              <option value="Posing & Postură">Posing & Postură</option>
+              <option value="Online coaching">Online coaching</option>
+              <option value="Antrenamente 1-1">Antrenamente 1-1</option>
+              <option value="Antrenamente de grup">Antrenamente de grup</option>
             </select>
           </label>
           <label>
