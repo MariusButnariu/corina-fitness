@@ -539,6 +539,17 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
 
+    // Închide automat celelalte întrebări FAQ când se deschide una nouă
+    const faqItems = document.querySelectorAll("#faq details");
+    faqItems.forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        faqItems.forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+
     const gallery = document.querySelector(".hero-gallery");
     const centerPhoto = document.querySelector(".hero-photo.center");
     if (gallery && centerPhoto && window.innerWidth <= 820) {
