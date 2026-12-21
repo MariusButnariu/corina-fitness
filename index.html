@@ -123,9 +123,27 @@
       display: inline-block;
     }
     @media (max-width: 820px) {
+      .hero-stack {
+        gap: 26px;
+      }
       .hero-gallery {
-        grid-template-columns: 1fr;
-        gap: 14px;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 76%;
+        grid-template-columns: none;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 12% 14px;
+        margin: 0 -20px;
+        scrollbar-width: none;
+      }
+      .hero-gallery::-webkit-scrollbar {
+        display: none;
+      }
+      .hero-photo {
+        scroll-snap-align: center;
       }
       .hero-photo.side,
       .hero-photo.side:hover {
@@ -136,11 +154,11 @@
         aspect-ratio: 4 / 5;
       }
       .hero-copy {
-        text-align: left;
+        text-align: center;
       }
       .hero-actions,
       .hero-highlights {
-        justify-content: flex-start;
+        justify-content: center;
       }
     }
 
@@ -360,6 +378,12 @@
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
+
+    const gallery = document.querySelector(".hero-gallery");
+    const centerPhoto = document.querySelector(".hero-photo.center");
+    if (gallery && centerPhoto && window.innerWidth <= 820) {
+      gallery.scrollLeft = centerPhoto.offsetLeft - (gallery.clientWidth - centerPhoto.clientWidth) / 2;
+    }
   </script>
 </body>
 </html>
