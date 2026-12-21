@@ -23,11 +23,18 @@
     .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
     header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(250, 248, 245, 0.92);
+      background: rgba(250, 248, 245, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 12px; flex-wrap: wrap; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .brand { font-weight: 700; letter-spacing: 0.04em; text-decoration: none; color: var(--ink); }
     .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
     .nav-links a { color: var(--muted); text-decoration: none; }
@@ -89,7 +96,7 @@
       aspect-ratio: 3 / 4;
     }
 
-    /* Secțiunea de prezentare: scris la stânga, poză la dreapta */
+    /* Secțiunea de prezentare: pe desktop scris la stânga, poza 2.jpeg la dreapta */
     .hero-split {
       display: grid;
       grid-template-columns: 1.22fr 0.78fr;
@@ -132,6 +139,10 @@
       object-position: top center;
       display: block;
     }
+    /* Poza 2.jpeg vizibilă doar pe mobil, exact între descriere și butoane */
+    .hero-inline-photo-mobile {
+      display: none;
+    }
     .hero-highlights {
       display: flex;
       justify-content: flex-start;
@@ -157,7 +168,30 @@
       background: var(--accent);
       display: inline-block;
     }
+
     @media (max-width: 820px) {
+      /* Header centrat frumos pe mobil (iOS & Android), departe de marginea stângă */
+      header .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
+        padding: 14px 0;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 14px;
+      }
+      .nav .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+
       .hero-stack {
         gap: 26px;
       }
@@ -190,13 +224,24 @@
       }
       .hero-split {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 20px;
       }
       .hero-aside {
-        position: static;
+        display: none;
       }
-      .hero-aside-photo img {
-        aspect-ratio: 4 / 5;
+      .hero-inline-photo-mobile {
+        display: block;
+        margin: 4px 0 24px;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: 0 14px 32px rgba(31, 27, 24, 0.08);
+      }
+      .hero-inline-photo-mobile img {
+        width: 100%;
+        height: auto;
+        display: block;
       }
     }
 
@@ -287,6 +332,11 @@
                 De foarte tânără am fost o persoană destul de activă: am fost majoretă, am jucat volei și am făcut sport acasă, neștiind pe vremea aceea ce înseamnă să faci sală. Întotdeauna am avut o greutate normală, apoi prin facultate am avut o perioadă mai dificilă, atât din punct de vedere psihic, cât și din punct de vedere hormonal, și am început să iau în greutate destul de mult, ceea ce pentru mine era destul de neobișnuit, așa că am decis că e timpul să fac o schimbare. Așa am început să mă antrenez pentru prima dată într-o sală prin 2018 și mi-a plăcut destul de mult. De atunci, sala a făcut parte din viața mea fără prea multe pauze, iar în 2021 am zis că e timpul să duc această pasiune la nivelul următor, să fac cursul de instructor și să încep să ajut și alte femei să-și schimbe stilul de viață. În anul 2022 am făcut și cursul de nutriție aplicată în remodelare corporală pentru a putea înțelege mai bine rolul mâncării și cum să faci planuri alimentare personalizate. Anul acesta, în august 2026, am concurat și la primul meu concurs de bodybuilding.
               </p>
             </div>
+
+            <figure class="hero-inline-photo-mobile">
+              <img src="./2.jpeg" alt="Corina Balaș — transformare fitness" />
+            </figure>
+
             <div class="hero-actions">
               <a class="btn" href="#contact">Completează formularul</a>
               <a class="btn btn-ghost" href="https://www.instagram.com/corinabalas/" target="_blank" rel="noopener">Instagram @corinabalas</a>
@@ -300,7 +350,7 @@
 
           <aside class="hero-aside">
             <figure class="hero-aside-photo">
-              <img src="./2.jpeg" alt="Corina Balaș — portret fitness și coaching" />
+              <img src="./2.jpeg" alt="Corina Balaș — transformare fitness" />
             </figure>
           </aside>
         </div>
@@ -418,52 +468,3 @@
           </label>
           <button class="btn" type="submit">Trimite pe WhatsApp</button>
         </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
-      <span>© Corina Balaș</span>
-      <span>Creat de Marius Butnariu</span>
-    </div>
-  </footer>
-
-  <script>
-    const WHATSAPP_NUMBER = "40759614893";
-
-    document.querySelectorAll("[data-select]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.getElementById("program").value = btn.getAttribute("data-select");
-        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
-    document.getElementById("leadForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nume = document.getElementById("nume").value.trim();
-      const telefon = document.getElementById("telefon").value.trim();
-      const program = document.getElementById("program").value;
-      const obiectiv = document.getElementById("obiectiv").value;
-      const mesaj = document.getElementById("mesaj").value.trim();
-
-      const text = [
-        "Bună, Corina! Am completat formularul de pe site:",
-        `• Nume: ${nume}`,
-        `• Telefon: ${telefon}`,
-        `• Format: ${program}`,
-        `• Obiectiv: ${obiectiv}`,
-        mesaj ? `• Mesaj: ${mesaj}` : null
-      ].filter(Boolean).join("\n");
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    });
-
-    const gallery = document.querySelector(".hero-gallery");
-    const centerPhoto = document.querySelector(".hero-photo.center");
-    if (gallery && centerPhoto && window.innerWidth <= 820) {
-      gallery.scrollLeft = centerPhoto.offsetLeft - (gallery.clientWidth - centerPhoto.clientWidth) / 2;
-    }
-  </script>
-</body>
-</html>
