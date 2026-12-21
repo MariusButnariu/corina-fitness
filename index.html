@@ -1,4 +1,4 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
@@ -750,17 +750,17 @@
 
     <section id="recenzii">
       <div class="container">
-        <p class="eyebrow">Dovadă socială</p>
+        <p class="eyebrow">Feedback</p>
         <h2>Recenzii cliente</h2>
         <p class="section-note">
-          Recenziile trimise trec prin verificare înainte de publicare. Nu se colectează date de contact (telefon, email sau adresă).
+          Nu se colectează date de contact (telefon, email sau adresă).
         </p>
 
         <div id="reviewsGrid" class="grid" aria-live="polite"></div>
 
         <div class="review-form-wrap">
           <form id="reviewForm">
-            <h3>Adaugă o recenzie (cu aprobare)</h3>
+            <h3>Lasă o recenzie</h3>
             <label>
               Nume și prenume
               <input type="text" id="revNume" required maxlength="80" placeholder="Ex: Elena M." />
@@ -775,9 +775,9 @@
             </label>
             <label class="consent">
               <input type="checkbox" id="revGdpr" required />
-              <span>Sunt de acord (GDPR) ca numele meu și recenzia să fie verificate și publicate pe site fără date de contact. Pot cere ștergerea oricând.</span>
+              <span>Sunt de acord (GDPR) cu prelucrarea numelui și a recenziei fără date de contact, cu drept de ștergere la cerere.</span>
             </label>
-            <button class="btn" type="submit">Trimite spre aprobare</button>
+            <button class="btn" type="submit">Trimite recenzia</button>
             <p id="reviewStatus" class="review-status" role="status"></p>
           </form>
         </div>
@@ -858,7 +858,7 @@
 
   <script>
     const WHATSAPP_NUMBER = "40759614893";
-    // Înlocuiește cu URL-ul Web App din Google Apps Script (sau endpoint-ul tău de moderare)
+    // Endpoint-ul din backoffice (ex: Google Apps Script) care salvează cu status "pending" și returnează doar "approved"
     const REVIEWS_API_URL = "";
 
     function escapeText(str) {
@@ -869,15 +869,10 @@
       const grid = document.getElementById("reviewsGrid");
       grid.innerHTML = "";
       if (!Array.isArray(list) || list.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "card";
-        const p = document.createElement("p");
-        p.className = "review-quote";
-        p.textContent = "Recenziile aprobate de Corina vor apărea aici.";
-        empty.appendChild(p);
-        grid.appendChild(empty);
+        grid.style.display = "none";
         return;
       }
+      grid.style.display = "";
       list.forEach((item) => {
         const card = document.createElement("article");
         card.className = "card";
@@ -921,12 +916,12 @@
 
       if (!REVIEWS_API_URL) {
         statusEl.className = "review-status err";
-        statusEl.textContent = "Configurează REVIEWS_API_URL (Google Apps Script) pentru a primi notificări și a aproba recenzii.";
+        statusEl.textContent = "Serviciul de recenzii nu este încă configurat.";
         return;
       }
 
       statusEl.className = "review-status";
-      statusEl.textContent = "Se trimite spre verificare...";
+      statusEl.textContent = "Se trimite...";
 
       try {
         const res = await fetch(REVIEWS_API_URL, {
@@ -937,7 +932,7 @@
         if (!res.ok) throw new Error("HTTP");
         e.target.reset();
         statusEl.className = "review-status ok";
-        statusEl.textContent = "Mulțumim! Recenzia a fost trimisă spre aprobare și nu apare public până la confirmare.";
+        statusEl.textContent = "Mulțumim pentru recenzie!";
       } catch (_) {
         statusEl.className = "review-status err";
         statusEl.textContent = "Nu s-a putut trimite recenzia. Încearcă din nou.";
