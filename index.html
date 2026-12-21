@@ -485,7 +485,6 @@
               <option value="Tonifiere / recompoziție">Tonifiere / recompoziție</option>
               <option value="Slăbire sănătoasă">Slăbire sănătoasă</option>
               <option value="Masă musculară">Masă musculară</option>
-              <option value="Pregătire competițională / posing">Pregătire competițională / posing</option>
             </select>
           </label>
           <label>
@@ -539,7 +538,6 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
 
-    // Închide automat celelalte întrebări FAQ când se deschide una nouă
     const faqItems = document.querySelectorAll("#faq details");
     faqItems.forEach((item) => {
       item.addEventListener("toggle", () => {
