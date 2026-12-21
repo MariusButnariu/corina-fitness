@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+\<!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
@@ -157,6 +157,12 @@
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 10px;
+    }
+    .section-note {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 660px;
+      margin-bottom: 20px;
     }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-start; }
 
@@ -381,7 +387,13 @@
     .card-list li::before { content: "• "; color: var(--accent); font-weight: 700; }
     .card .btn { margin-top: auto; align-self: flex-start; }
 
-    /* Bandă espresso pentru oferta de colaborare */
+    .review-quote { color: var(--ink); font-size: 15px; line-height: 1.65; margin-bottom: 14px; }
+    .review-meta { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: auto; }
+    .review-status { font-size: 13.5px; margin-top: 6px; min-height: 20px; color: var(--muted); }
+    .review-status.ok { color: #1f6f4a; font-weight: 600; }
+    .review-status.err { color: #8c2d19; font-weight: 600; }
+    .review-form-wrap { margin-top: 28px; }
+
     .section-dark {
       background: var(--dark-band);
       color: #f7f3ee;
@@ -552,6 +564,7 @@
         <a href="#despre">Despre</a>
         <a href="#programe">Opțiuni colaborări</a>
         <a href="#faq">FAQ</a>
+        <a href="#recenzii">Recenzii</a>
         <a href="#contact">Contact</a>
       </nav>
       <a class="btn" href="#contact">
@@ -735,6 +748,42 @@
       </div>
     </section>
 
+    <section id="recenzii">
+      <div class="container">
+        <p class="eyebrow">Dovadă socială</p>
+        <h2>Recenzii cliente</h2>
+        <p class="section-note">
+          Recenziile trimise trec prin verificare înainte de publicare. Nu se colectează date de contact (telefon, email sau adresă).
+        </p>
+
+        <div id="reviewsGrid" class="grid" aria-live="polite"></div>
+
+        <div class="review-form-wrap">
+          <form id="reviewForm">
+            <h3>Adaugă o recenzie (cu aprobare)</h3>
+            <label>
+              Nume și prenume
+              <input type="text" id="revNume" required maxlength="80" placeholder="Ex: Elena M." />
+            </label>
+            <label>
+              Obiectiv / format (opțional)
+              <input type="text" id="revObiectiv" maxlength="80" placeholder="Ex: Coaching online, 3 luni" />
+            </label>
+            <label>
+              Recenzia ta
+              <textarea id="revText" required rows="4" maxlength="600" placeholder="Cum a decurs colaborarea și ce s-a schimbat..."></textarea>
+            </label>
+            <label class="consent">
+              <input type="checkbox" id="revGdpr" required />
+              <span>Sunt de acord (GDPR) ca numele meu și recenzia să fie verificate și publicate pe site fără date de contact. Pot cere ștergerea oricând.</span>
+            </label>
+            <button class="btn" type="submit">Trimite spre aprobare</button>
+            <p id="reviewStatus" class="review-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="container">
         <figure class="contact-photo-mobile">
@@ -809,6 +858,91 @@
 
   <script>
     const WHATSAPP_NUMBER = "40759614893";
+    // Înlocuiește cu URL-ul Web App din Google Apps Script (sau endpoint-ul tău de moderare)
+    const REVIEWS_API_URL = "";
+
+    function escapeText(str) {
+      return String(str || "").trim();
+    }
+
+    function renderReviews(list) {
+      const grid = document.getElementById("reviewsGrid");
+      grid.innerHTML = "";
+      if (!Array.isArray(list) || list.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "card";
+        const p = document.createElement("p");
+        p.className = "review-quote";
+        p.textContent = "Recenziile aprobate de Corina vor apărea aici.";
+        empty.appendChild(p);
+        grid.appendChild(empty);
+        return;
+      }
+      list.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const quote = document.createElement("p");
+        quote.className = "review-quote";
+        quote.textContent = `„${escapeText(item.text)}”`;
+        const meta = document.createElement("div");
+        meta.className = "review-meta";
+        const obj = escapeText(item.objective);
+        meta.textContent = obj ? `${escapeText(item.name)} · ${obj}` : escapeText(item.name);
+        card.appendChild(quote);
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+    }
+
+    async function loadApprovedReviews() {
+      if (!REVIEWS_API_URL) {
+        renderReviews([]);
+        return;
+      }
+      try {
+        const res = await fetch(`${REVIEWS_API_URL}?status=approved`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP");
+        const data = await res.json();
+        renderReviews(Array.isArray(data.reviews) ? data.reviews : []);
+      } catch (_) {
+        renderReviews([]);
+      }
+    }
+
+    document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("reviewStatus");
+      const name = document.getElementById("revNume").value.trim();
+      const objective = document.getElementById("revObiectiv").value.trim();
+      const text = document.getElementById("revText").value.trim();
+      const gdpr = document.getElementById("revGdpr").checked;
+
+      if (!name || !text || !gdpr) return;
+
+      if (!REVIEWS_API_URL) {
+        statusEl.className = "review-status err";
+        statusEl.textContent = "Configurează REVIEWS_API_URL (Google Apps Script) pentru a primi notificări și a aproba recenzii.";
+        return;
+      }
+
+      statusEl.className = "review-status";
+      statusEl.textContent = "Se trimite spre verificare...";
+
+      try {
+        const res = await fetch(REVIEWS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name, objective, text, gdpr: true })
+        });
+        if (!res.ok) throw new Error("HTTP");
+        e.target.reset();
+        statusEl.className = "review-status ok";
+        statusEl.textContent = "Mulțumim! Recenzia a fost trimisă spre aprobare și nu apare public până la confirmare.";
+      } catch (_) {
+        statusEl.className = "review-status err";
+        statusEl.textContent = "Nu s-a putut trimite recenzia. Încearcă din nou.";
+      }
+    });
 
     document.querySelectorAll("[data-select]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -857,6 +991,8 @@
     if (gallery && centerPhoto && window.innerWidth <= 820) {
       gallery.scrollLeft = centerPhoto.offsetLeft - (gallery.clientWidth - centerPhoto.clientWidth) / 2;
     }
+
+    loadApprovedReviews();
   </script>
 </body>
 </html>
